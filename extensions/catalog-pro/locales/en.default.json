@@ -1,4 +1,9 @@
 {
-  "name": "catalog-pro",
+  "name": "Generate AI Images",
+  "preset_label": "Preset",
+  "primary": "Generate",
+  "secondary": "Close",
+  "success_toast": "Generation request sent successfully",
+  "error_toast": "Failed to start generation. Please try again.",
   "welcome": "Welcome to the {{target}} extension!"
 }

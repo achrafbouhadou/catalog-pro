@@ -1,0 +1,49 @@
+Awesome—here’s a **PRD tailored for Codex** (your code assistant) that explains the project and gives it **step-by-step build orders**. It’s written so you can paste sections as “instructions” and have Codex generate the code. I won’t include code here—only **clear tasks, file paths, APIs, and acceptance checks**.
+
+---
+
+# 📄 PRD — Catalog Pro (Remix, Shopify-native)
+
+## 1) What Codex is building (1-paragraph brief)
+
+Build a **Shopify embedded app** using **Remix** and the official **@shopify/shopify-app-remix** package. The app adds an **Admin Action** on the Product page to generate AI images (background swaps, colorways, lifestyle fusion) using Gemini 2.5, then **uploads images to Shopify** using **staged uploads** and **product media mutations**. It also supports **bulk jobs**, **presets**, **usage/billing**, and **uninstall cleanup**, all following Shopify’s recommended stack (Remix + App Bridge + Polaris + Admin UI extensions). ([Shopify][1])
+
+## 2) Constraints & references Codex must follow
+
+* **Framework & auth**: Remix with `@shopify/shopify-app-remix` for auth/sessions; use the helpers from the package to call Admin GraphQL. ([Shopify][2])
+* **Extension surface**: Admin **Action** on Product details (`admin.product-details.action.render`) for the “Generate AI Images” modal. ([Shopify][3])
+* **Image upload**: Use **`stagedUploadsCreate`** to get upload targets, then attach media **with the current, non-deprecated path** (use **`productUpdate`** or **`productSet`**; note **`productCreateMedia`** is marked **deprecated** in current Admin API). ([Shopify][4])
+* **Bulk scale**: Use **GraphQL Bulk Operations** for large reads/writes and poll status. ([Shopify][5])
+
+---
+
+## 3) High-level features (MVP)
+
+1. **Admin Action (single product)**: open modal on product page → choose preset → call server → generate → upload → publish media to product. ([Shopify][3])
+2. **Bulk generator**: filter products (collection/tag/vendor) → run queued jobs → approve results → publish. ([Shopify][6])
+3. **Presets manager**: seed and CRUD preset prompts (Amazon Clean / Etsy Cozy / Studio Pastel / Urban Street / Christmas).
+4. **Usage & billing**: plan gates + usage-based overages (Shopify Billing).
+5. **Uninstall cleanup**: delete data on `APP_UNINSTALLED`.
+
+---
+
+## 4) Non-functional
+
+* Embedded UX with **Polaris** components and **App Bridge** patterns. ([Shopify][1])
+* Resilient uploads & rate-limit backoff; progress UI for bulk. ([Shopify][6])
+* Clear error toasts, retries, and rollback.
+
+---
+
+If you want, I can now turn **each step** into a **single Codex prompt** block (ready to paste) so it generates the exact files and functions in your repo structure.
+
+[1]: https://shopify.dev/docs/apps/build/build?utm_source=chatgpt.com "Build a Shopify app using Remix"
+[2]: https://shopify.dev/docs/api/shopify-app-remix?utm_source=chatgpt.com "Shopify App package for Remix"
+[3]: https://shopify.dev/docs/apps/build/admin/actions-blocks/build-admin-action?utm_source=chatgpt.com "Build an admin action UI extension"
+[4]: https://shopify.dev/docs/api/admin-graphql/latest/mutations/stageduploadscreate?utm_source=chatgpt.com "stagedUploadsCreate - GraphQL Admin"
+[5]: https://shopify.dev/docs/api/usage/bulk-operations/queries?utm_source=chatgpt.com "Perform bulk operations with the GraphQL Admin API"
+[6]: https://shopify.dev/docs/api/usage/bulk-operations?utm_source=chatgpt.com "Bulk operations with the GraphQL Admin API"
+[7]: https://shopify.dev/docs/apps/build/admin/actions-blocks?utm_source=chatgpt.com "About admin UI extensions"
+[8]: https://shopify.dev/docs/api/admin-graphql/latest/mutations/productUpdate?utm_source=chatgpt.com "productUpdate - GraphQL Admin"
+[9]: https://shopify.dev/docs/api/admin-graphql/latest/mutations/productset?utm_source=chatgpt.com "productSet - GraphQL Admin"
+[10]: https://community.shopify.com/t/productupdate-mutation-appending-same-images-instead-overwrite-existing-images/415566?utm_source=chatgpt.com "ProductUpdate mutation appending same images instead ..."
